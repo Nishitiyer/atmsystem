@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <h2>Simple Chat Room</h2>
+        <form action="/chat" method="post">
+            <input type="text" name="user" placeholder="Your name" required>
+            <input type="text" name="message" placeholder="Type a message" required>
+            <button type="submit">Send</button>
+        </form>
+        <div class="messages">
+            <iframe src="/chat" width="100%" height="300px"></iframe>
+        </div>
+    </div>
+
+    <!-- Floating Chatbot -->
+    <div id="chatbot-icon">💬</div>
+
+    <div id="chatbot-window">
+        <div id="chatbot-header">ChatBot</div>
+        <div id="chatbot-messages"></div>
+        <input type="text" id="chatbot-input" placeholder="Ask something...">
+        <button onclick="sendBotMessage()">Send</button>
+    </div>
+
+    <script>
+        document.getElementById("chatbot-icon").onclick = function() {
+            const botWindow = document.getElementById("chatbot-window");
+            botWindow.style.display = botWindow.style.display === "none" ? "flex" : "none";
+        };
+
+        function sendBotMessage() {
+            const input = document.getElementById("chatbot-input");
+            const message = input.value.trim();
+            const messagesDiv = document.getElementById("chatbot-messages");
+
+            if (message === "") return;
+
+            messagesDiv.innerHTML += `<div><strong>You:</strong> ${message}</div>`;
+
+            let reply = "I'm not sure how to respond to that.";
+
+            if (message.toLowerCase().includes("hello")) {
+                reply = "Hi there! How can I assist you today?";
+            } else if (message.toLowerCase().includes("help")) {
+                reply = "Sure! You can ask me about the chat system or common issues.";
+            } else if (message.toLowerCase().includes("bye")) {
+                reply = "Goodbye! Have a great day.";
+            }
+
+            messagesDiv.innerHTML += `<div><strong>Bot:</strong> ${reply}</div>`;
+            input.value = "";
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+    </script>
+</body>
+</html>
